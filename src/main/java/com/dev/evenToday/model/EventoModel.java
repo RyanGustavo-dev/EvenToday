@@ -1,4 +1,30 @@
 package com.dev.evenToday.model;
 
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.util.List;
+import java.util.UUID;
+
+@Entity
+@Table(name = "eventos")
+@Getter
+@Setter
 public class EventoModel {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
+
+    private String descricao;
+
+    private Integer capacidade;
+
+    @OneToMany(mappedBy = "evento")
+    private List<IngressosModel> ingressos;
+
+    @ManyToOne(cascade = CascadeType.PERSIST)
+    @JoinColumn(name="local_id")
+    private LocalModel local;
 }
