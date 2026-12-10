@@ -1,5 +1,6 @@
 package com.dev.evenToday.model;
 
+import com.dev.evenToday.model.enums.StatusEvento;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -20,6 +21,9 @@ public class EventoModel {
     private String descricao;
 
     private Integer capacidade;
+
+    @Enumerated(EnumType.STRING)
+    private StatusEvento statusEvento;
 
     @OneToMany(mappedBy = "evento")
     private List<IngressosModel> ingressos;

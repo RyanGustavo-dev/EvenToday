@@ -26,8 +26,6 @@ public class LocalModel {
 
     private String estado;
 
-    @Enumerated(EnumType.STRING)
-    private StatusEvento statusEvento;
 
     @OneToMany(mappedBy = "local")
     private List<EventoModel> eventoList;
