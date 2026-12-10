@@ -1,4 +1,12 @@
 package com.dev.evenToday.service.dto;
 
-public record EventoRequest() {
-}
+import java.util.UUID;
+
+public record EventoRequest(
+       String descricao,
+       Integer capacidade,
+       UUID localId,
+       String statusEvento
+)
+
+{}
