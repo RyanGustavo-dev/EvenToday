@@ -11,8 +11,7 @@ public record EventoResponse(
         String descricao,
         Integer capacidade,
         LocalResponse localResponse,
-        StatusEvento statusEvento,
-        List<IngressoResponse> ingressos
+        StatusEvento statusEvento
 ) {
     public static EventoResponse fromModel(EventoModel eventoModel) {
         return new EventoResponse(
@@ -20,10 +19,13 @@ public record EventoResponse(
                 eventoModel.getDescricao(),
                 eventoModel.getCapacidade(),
                 LocalResponse.from(eventoModel.getLocal()),
-                eventoModel.getStatusEvento(),
-                eventoModel.getIngressos().stream()
-                        .map(IngressoResponse::fromModel)
-                        .toList()
+                eventoModel.getStatusEvento()
         );
+    }
+
+    public static List<EventoResponse> fromList(List<EventoModel> eventoModels) {
+        return eventoModels.stream()
+                .map(EventoResponse::fromModel)
+                .toList();
     }
 }

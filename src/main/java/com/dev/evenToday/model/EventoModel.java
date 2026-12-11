@@ -2,6 +2,7 @@ package com.dev.evenToday.model;
 
 import com.dev.evenToday.model.enums.StatusEvento;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
 
