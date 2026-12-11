@@ -9,8 +9,7 @@ public record IngressoResponse(
         UUID id,
         Double valor,
         String modalidade,
-        TipoIngressos tipoIngressos,
-        EventoNoIngressosResponse evento
+        TipoIngressos tipoIngressos
         )
 {
     public static IngressoResponse fromModel(IngressosModel ingressosModel) {
@@ -18,8 +17,7 @@ public record IngressoResponse(
                 ingressosModel.getId(),
                 ingressosModel.getValor(),
                 ingressosModel.getModalidade(),
-                ingressosModel.getTipoIngressos(),
-                EventoNoIngressosResponse.fromModel(ingressosModel.getEvento())
+                ingressosModel.getTipoIngresso()
         );
     }
 }
