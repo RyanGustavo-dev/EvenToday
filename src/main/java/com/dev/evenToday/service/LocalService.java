@@ -21,6 +21,7 @@ public class LocalService {
     @Transactional
     public LocalResponse create(LocalRequest req){
         var localModel = new LocalModel();
+        localModel.setNome(req.nome());
         localModel.setLogradouro(req.logradouro());
         localModel.setBairro(req.bairro());
         localModel.setCidade(req.cidade());
@@ -42,6 +43,7 @@ public class LocalService {
     public LocalResponse update(UUID id, LocalRequest req){
         var localModel = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Local não encontrado"));
+        localModel.setNome(req.nome());
         localModel.setLogradouro(req.logradouro());
         localModel.setBairro(req.bairro());
         localModel.setCidade(req.cidade());

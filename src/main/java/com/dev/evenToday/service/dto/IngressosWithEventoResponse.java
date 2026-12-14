@@ -1,7 +1,6 @@
 package com.dev.evenToday.service.dto;
 
 import com.dev.evenToday.model.IngressosModel;
-import com.dev.evenToday.model.enums.TipoIngressos;
 
 import java.util.List;
 import java.util.UUID;
@@ -10,7 +9,7 @@ public record IngressosWithEventoResponse(
         UUID id,
         Double valor,
         String modalidade,
-        TipoIngressos tipoIngressos,
+        String tipoIngressos,
         EventoResponse eventoResponse
 ) {
     public static IngressosWithEventoResponse fromModel(IngressosModel ingressosModel) {

@@ -5,6 +5,8 @@ import com.dev.evenToday.model.enums.StatusEvento;
 import jakarta.validation.constraints.NotBlank;
 
 public record LocalRequest (
+        @NotBlank(message = "Nome não pode ser nulo!")
+        String nome,
         @NotBlank(message = "Logradouro não pode ser nulo!")
         String logradouro,
         @NotBlank(message = "Bairro não pode ser nulo!")

@@ -35,6 +35,7 @@ public class EventoService {
     public EventoResponse updateEvento(UUID id, EventoRequest request) {
         var eventoModel = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Evento não encontrado"));
+        eventoModel.setData_evento(request.dataEvento());
         eventoModel.setDescricao(request.descricao());
         eventoModel.setCapacidade(request.capacidade());
         eventoModel.setStatusEvento(StatusEvento.valueOf(request.statusEvento()));
@@ -47,6 +48,7 @@ public class EventoService {
     @Transactional
     public EventoResponse createEvento(EventoRequest request) {
         var eventoModel = new EventoModel();
+            eventoModel.setData_evento(request.dataEvento());
         eventoModel.setDescricao(request.descricao());
         eventoModel.setCapacidade(request.capacidade());
         eventoModel.setStatusEvento(StatusEvento.valueOf(request.statusEvento()));
@@ -67,6 +69,7 @@ public class EventoService {
                 .orElseThrow(() -> new RuntimeException("Evento não encontrado"));
         return EventoWithIngressosResponse.fromModel(
                 eventoModel.getId(),
+                eventoModel.getData_evento(),
                 eventoModel.getDescricao(),
                 eventoModel.getCapacidade(),
                 LocalResponse.from(eventoModel.getLocal()),

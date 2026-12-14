@@ -4,5 +4,6 @@ public enum StatusEvento {
     DISPONIVEL,
     CANCELADO,
     ESGOTADO,
-    PAUSADO
+    PAUSADO,
+    RASCUNHO
 }

@@ -3,11 +3,13 @@ package com.dev.evenToday.service.dto;
 import com.dev.evenToday.model.EventoModel;
 import com.dev.evenToday.model.enums.StatusEvento;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
 public record EventoWithIngressosResponse(
         UUID id,
+        Instant dataEvento,
         String descricao,
         Integer capacidade,
         LocalResponse localResponse,
@@ -16,6 +18,7 @@ public record EventoWithIngressosResponse(
 ) {
     public static EventoWithIngressosResponse fromModel(
             UUID id,
+            Instant dataEvento,
             String descricao,
             Integer capacidade,
             LocalResponse localResponse,
@@ -24,6 +27,7 @@ public record EventoWithIngressosResponse(
     ) {
         return new EventoWithIngressosResponse(
                 id,
+                dataEvento,
                 descricao,
                 capacidade,
                 localResponse,
@@ -36,6 +40,7 @@ public record EventoWithIngressosResponse(
         return eventoModels.stream()
                 .map(eventoModel -> new EventoWithIngressosResponse(
                         eventoModel.getId(),
+                        eventoModel.getData_evento(),
                         eventoModel.getDescricao(),
                         eventoModel.getCapacidade(),
                         LocalResponse.from(eventoModel.getLocal()),

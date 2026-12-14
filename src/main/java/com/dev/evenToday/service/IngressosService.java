@@ -1,7 +1,6 @@
 package com.dev.evenToday.service;
 
 import com.dev.evenToday.model.IngressosModel;
-import com.dev.evenToday.model.enums.TipoIngressos;
 import com.dev.evenToday.repository.EventoRepository;
 import com.dev.evenToday.repository.IngressosRepository;
 import com.dev.evenToday.service.dto.IngressosRequest;
@@ -37,7 +36,7 @@ public class IngressosService {
                 .orElseThrow(() -> new RuntimeException("Ingresso não encontrado"));
         ingressosModel.setValor(req.valor());
         ingressosModel.setModalidade(req.modalidade());
-        ingressosModel.setTipoIngresso(TipoIngressos.valueOf(req.tipoIngressos()));
+        ingressosModel.setTipoIngresso(req.tipoIngressos());
         ingressosModel.setEvento(eventoRepository.findById(req.eventoId())
                 .orElseThrow(() -> new RuntimeException("Evento não encontrado")));
         var updatedIngresso = repository.save(ingressosModel);
@@ -50,7 +49,7 @@ public class IngressosService {
         var ingressosModel = new IngressosModel();
         ingressosModel.setValor(req.valor());
         ingressosModel.setModalidade(req.modalidade());
-        ingressosModel.setTipoIngresso(TipoIngressos.valueOf(req.tipoIngressos()));
+        ingressosModel.setTipoIngresso(req.tipoIngressos());
         ingressosModel.setEvento(eventoRepository.findById(req.eventoId())
                 .orElseThrow(() -> new RuntimeException("Evento não encontrado")));
         var savedIngresso = repository.save(ingressosModel);

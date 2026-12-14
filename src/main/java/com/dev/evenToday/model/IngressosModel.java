@@ -1,8 +1,6 @@
 package com.dev.evenToday.model;
 
-import com.dev.evenToday.model.enums.TipoIngressos;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -15,7 +13,7 @@ import java.util.UUID;
 public class IngressosModel {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;
 
     private Double valor;
@@ -25,6 +23,5 @@ public class IngressosModel {
     @JoinColumn(name = "evento_id")
     private EventoModel evento;
 
-    @Enumerated(EnumType.STRING)
-    private TipoIngressos tipoIngresso;
+    private String tipoIngresso;
 }

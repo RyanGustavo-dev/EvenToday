@@ -7,6 +7,7 @@ import java.util.UUID;
 
 public record LocalResponse(
         UUID id,
+        String nome,
         String logradouro,
         String bairro,
         String cidade,
@@ -16,6 +17,7 @@ public record LocalResponse(
     public static LocalResponse from(LocalModel localModel) {
         return new LocalResponse(
                 localModel.getId(),
+                localModel.getNome(),
                 localModel.getLogradouro(),
                 localModel.getBairro(),
                 localModel.getCidade(),
