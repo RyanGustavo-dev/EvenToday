@@ -7,10 +7,10 @@ import lombok.Setter;
 import java.util.UUID;
 
 @Entity
-@Table(name = "ingressos")
+@Table(name = "tipo_ingressos")
 @Getter
 @Setter
-public class IngressosModel {
+public class TipoIngressosModel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)

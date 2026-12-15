@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotNull;
 
 import java.util.UUID;
 
-public record IngressosRequest(
+public record TipoIngressosRequest(
         @NotNull(message = "Valor não pode ser nulo!")
         Double valor,
         @NotBlank(message = "Modalidade não pode ser nula!")

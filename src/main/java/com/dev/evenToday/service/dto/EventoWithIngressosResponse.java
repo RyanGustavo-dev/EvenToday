@@ -9,24 +9,27 @@ import java.util.UUID;
 
 public record EventoWithIngressosResponse(
         UUID id,
+        String nome,
         Instant dataEvento,
         String descricao,
         Integer capacidade,
         LocalResponse localResponse,
         StatusEvento statusEvento,
-        List<IngressoResponse> ingressos
+        List<TipoIngressoResponse> ingressos
 ) {
     public static EventoWithIngressosResponse fromModel(
             UUID id,
+            String nome,
             Instant dataEvento,
             String descricao,
             Integer capacidade,
             LocalResponse localResponse,
             StatusEvento statusEvento,
-            List<IngressoResponse> ingressos
+            List<TipoIngressoResponse> ingressos
     ) {
         return new EventoWithIngressosResponse(
                 id,
+                nome,
                 dataEvento,
                 descricao,
                 capacidade,
@@ -40,13 +43,14 @@ public record EventoWithIngressosResponse(
         return eventoModels.stream()
                 .map(eventoModel -> new EventoWithIngressosResponse(
                         eventoModel.getId(),
+                        eventoModel.getNome(),
                         eventoModel.getData_evento(),
                         eventoModel.getDescricao(),
                         eventoModel.getCapacidade(),
                         LocalResponse.from(eventoModel.getLocal()),
                         eventoModel.getStatusEvento(),
                         eventoModel.getIngressos().stream()
-                                .map(IngressoResponse::fromModel)
+                                .map(TipoIngressoResponse::fromModel)
                                 .toList()
                 ))
                 .toList();

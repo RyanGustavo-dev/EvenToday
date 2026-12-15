@@ -1,0 +1,1 @@
+ALTER TABLE ingressos RENAME TO tipo_ingressos;

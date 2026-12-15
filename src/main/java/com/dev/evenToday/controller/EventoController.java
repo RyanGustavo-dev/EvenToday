@@ -3,6 +3,7 @@ package com.dev.evenToday.controller;
 import com.dev.evenToday.service.EventoService;
 import com.dev.evenToday.service.dto.EventoRequest;
 import com.dev.evenToday.service.dto.EventoResponse;
+import com.dev.evenToday.service.dto.EventoUpdate;
 import com.dev.evenToday.service.dto.EventoWithIngressosResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -28,8 +29,8 @@ public class EventoController {
         return eventoService.getAlls();
     }
 
-    @PutMapping("/{id}")
-    public EventoResponse updateEvento(@PathVariable UUID id, @Valid @RequestBody EventoRequest request)
+    @PatchMapping("/{id}")
+    public EventoResponse updateEvento(@PathVariable UUID id, @Valid @RequestBody EventoUpdate request)
     {
         return eventoService.updateEvento(id, request);
     }

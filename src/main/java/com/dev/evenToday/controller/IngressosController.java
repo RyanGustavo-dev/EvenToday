@@ -1,9 +1,9 @@
 package com.dev.evenToday.controller;
 
 
-import com.dev.evenToday.service.IngressosService;
-import com.dev.evenToday.service.dto.IngressosRequest;
-import com.dev.evenToday.service.dto.IngressosWithEventoResponse;
+import com.dev.evenToday.service.TipoIngressosService;
+import com.dev.evenToday.service.dto.TipoIngressosRequest;
+import com.dev.evenToday.service.dto.TipoIngressosWithEventoResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -16,15 +16,15 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class IngressosController {
 
-    private final IngressosService service;
+    private final TipoIngressosService service;
 
     @GetMapping
-    public List<IngressosWithEventoResponse> getAllIngressos() {
+    public List<TipoIngressosWithEventoResponse> getAllIngressos() {
         return service.getAlls();
     }
 
     @GetMapping("/{id}")
-    public IngressosWithEventoResponse getIngressoById(@PathVariable UUID id){
+    public TipoIngressosWithEventoResponse getIngressoById(@PathVariable UUID id){
         return service.getById(id);
     }
 
@@ -34,12 +34,12 @@ public class IngressosController {
     }
 
     @PutMapping("/{id}")
-    public IngressosWithEventoResponse updateIngresso(@PathVariable UUID id, @Valid @RequestBody IngressosRequest req) {
+    public TipoIngressosWithEventoResponse updateIngresso(@PathVariable UUID id, @Valid @RequestBody TipoIngressosRequest req) {
         return service.updateIngresso(id, req);
     }
 
     @PostMapping
-    public IngressosWithEventoResponse createIngresso(@Valid @RequestBody IngressosRequest req) {
+    public TipoIngressosWithEventoResponse createIngresso(@Valid @RequestBody TipoIngressosRequest req) {
         return service.create(req);
     }
 

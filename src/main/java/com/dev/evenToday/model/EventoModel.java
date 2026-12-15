@@ -2,11 +2,8 @@ package com.dev.evenToday.model;
 
 import com.dev.evenToday.model.enums.StatusEvento;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.Instant;
 import java.util.List;
@@ -22,6 +19,8 @@ public class EventoModel {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;
 
+    private String nome;
+
     private String descricao;
 
     private Integer capacidade;
@@ -32,7 +31,7 @@ public class EventoModel {
     private StatusEvento statusEvento;
 
     @OneToMany(mappedBy = "evento")
-    private List<IngressosModel> ingressos;
+    private List<TipoIngressosModel> ingressos;
 
     @ManyToOne(cascade = CascadeType.PERSIST)
     @JoinColumn(name="local_id")

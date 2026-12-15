@@ -8,6 +8,8 @@ import java.time.Instant;
 import java.util.UUID;
 
 public record EventoRequest(
+        @NotBlank(message = "Nome do evento não pode ser nulo!")
+        String nome,
        String descricao,
        @NotNull(message = "Capacidade não pode ser nula!")
        Integer capacidade,
