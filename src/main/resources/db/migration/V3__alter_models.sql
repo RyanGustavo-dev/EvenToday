@@ -1,0 +1,5 @@
+ALTER TABLE eventos
+    ADD COLUMN data_evento TIMESTAMP;
+
+ALTER TABLE local
+    ADD COLUMN nome VARCHAR(255);

@@ -1,0 +1,2 @@
+ALTER TABLE eventos
+    ADD COLUMN nome VARCHAR(255);

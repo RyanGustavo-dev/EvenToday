@@ -1,11 +1,10 @@
 package com.dev.evenToday.service;
 
-import com.dev.evenToday.model.IngressosModel;
-import com.dev.evenToday.model.enums.TipoIngressos;
+import com.dev.evenToday.model.TipoIngressosModel;
 import com.dev.evenToday.repository.EventoRepository;
-import com.dev.evenToday.repository.IngressosRepository;
-import com.dev.evenToday.service.dto.IngressosRequest;
-import com.dev.evenToday.service.dto.IngressosWithEventoResponse;
+import com.dev.evenToday.repository.TipoIngressosRepository;
+import com.dev.evenToday.service.dto.TipoIngressosRequest;
+import com.dev.evenToday.service.dto.TipoIngressosWithEventoResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,46 +14,46 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-public class IngressosService {
+public class TipoIngressosService {
 
-    private final IngressosRepository repository;
+    private final TipoIngressosRepository repository;
     private final EventoRepository eventoRepository;
 
 
     @Transactional
-    public IngressosWithEventoResponse getById(UUID id) {
+    public TipoIngressosWithEventoResponse getById(UUID id) {
         return findId(id);
     }
 
     @Transactional
-    public List<IngressosWithEventoResponse> getAlls() {
-        return IngressosWithEventoResponse.fromList(repository.findAll());
+    public List<TipoIngressosWithEventoResponse> getAlls() {
+        return TipoIngressosWithEventoResponse.fromList(repository.findAll());
     }
 
     @Transactional
-    public IngressosWithEventoResponse updateIngresso(UUID id, IngressosRequest req) {
+    public TipoIngressosWithEventoResponse updateIngresso(UUID id, TipoIngressosRequest req) {
         var ingressosModel = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Ingresso não encontrado"));
         ingressosModel.setValor(req.valor());
         ingressosModel.setModalidade(req.modalidade());
-        ingressosModel.setTipoIngresso(TipoIngressos.valueOf(req.tipoIngressos()));
+        ingressosModel.setTipoIngresso(req.tipoIngressos());
         ingressosModel.setEvento(eventoRepository.findById(req.eventoId())
                 .orElseThrow(() -> new RuntimeException("Evento não encontrado")));
         var updatedIngresso = repository.save(ingressosModel);
-        return IngressosWithEventoResponse.fromModel(updatedIngresso);
+        return TipoIngressosWithEventoResponse.fromModel(updatedIngresso);
     }
 
 
     @Transactional
-    public IngressosWithEventoResponse create(IngressosRequest req){
-        var ingressosModel = new IngressosModel();
+    public TipoIngressosWithEventoResponse create(TipoIngressosRequest req){
+        var ingressosModel = new TipoIngressosModel();
         ingressosModel.setValor(req.valor());
         ingressosModel.setModalidade(req.modalidade());
-        ingressosModel.setTipoIngresso(TipoIngressos.valueOf(req.tipoIngressos()));
+        ingressosModel.setTipoIngresso(req.tipoIngressos());
         ingressosModel.setEvento(eventoRepository.findById(req.eventoId())
                 .orElseThrow(() -> new RuntimeException("Evento não encontrado")));
         var savedIngresso = repository.save(ingressosModel);
-        return IngressosWithEventoResponse.fromModel(savedIngresso);
+        return TipoIngressosWithEventoResponse.fromModel(savedIngresso);
     }
 
     @Transactional
@@ -63,9 +62,9 @@ public class IngressosService {
     }
 
     @Transactional
-    private IngressosWithEventoResponse findId(UUID id) {
+    private TipoIngressosWithEventoResponse findId(UUID id) {
         var ingressosModel = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Ingresso não encontrado"));
-        return IngressosWithEventoResponse.fromModel(ingressosModel);
+        return TipoIngressosWithEventoResponse.fromModel(ingressosModel);
     }
 }

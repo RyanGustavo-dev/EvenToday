@@ -1,6 +1,5 @@
 package com.dev.evenToday.repository;
 
-import com.dev.evenToday.model.IngressosModel;
 import com.dev.evenToday.model.LocalModel;
 import org.springframework.data.jpa.repository.JpaRepository;
 

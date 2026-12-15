@@ -3,9 +3,9 @@ package com.dev.evenToday.service;
 import com.dev.evenToday.model.EventoModel;
 import com.dev.evenToday.model.enums.StatusEvento;
 import com.dev.evenToday.repository.EventoRepository;
-import com.dev.evenToday.repository.IngressosRepository;
 import com.dev.evenToday.repository.LocalRepository;
 import com.dev.evenToday.service.dto.*;
+import com.dev.evenToday.service.mapper.EventoMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,7 +19,7 @@ public class EventoService {
 
     private final EventoRepository repository;
     private final LocalRepository localRepository;
-    private final IngressosRepository ingressosRepository;
+    private final EventoMapper eventoMapper;
 
     @Transactional
     public EventoWithIngressosResponse getById(UUID id) {
@@ -32,21 +32,18 @@ public class EventoService {
     }
 
     @Transactional
-    public EventoResponse updateEvento(UUID id, EventoRequest request) {
+    public EventoResponse updateEvento(UUID id, EventoUpdate request) {
         var eventoModel = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Evento não encontrado"));
-        eventoModel.setDescricao(request.descricao());
-        eventoModel.setCapacidade(request.capacidade());
-        eventoModel.setStatusEvento(StatusEvento.valueOf(request.statusEvento()));
-        eventoModel.setLocal(localRepository.findById(request.localId())
-                .orElseThrow(() -> new RuntimeException("Local não encontrado")));
-        var updatedEvento = repository.save(eventoModel);
-        return EventoResponse.fromModel(updatedEvento);
+        eventoMapper.updateEntity(request, eventoModel);
+        return EventoResponse.fromModel(eventoModel);
     }
 
     @Transactional
     public EventoResponse createEvento(EventoRequest request) {
         var eventoModel = new EventoModel();
+        eventoModel.setNome(request.nome());
+        eventoModel.setData_evento(request.dataEvento());
         eventoModel.setDescricao(request.descricao());
         eventoModel.setCapacidade(request.capacidade());
         eventoModel.setStatusEvento(StatusEvento.valueOf(request.statusEvento()));
@@ -67,12 +64,14 @@ public class EventoService {
                 .orElseThrow(() -> new RuntimeException("Evento não encontrado"));
         return EventoWithIngressosResponse.fromModel(
                 eventoModel.getId(),
+                eventoModel.getNome(),
+                eventoModel.getData_evento(),
                 eventoModel.getDescricao(),
                 eventoModel.getCapacidade(),
                 LocalResponse.from(eventoModel.getLocal()),
                 eventoModel.getStatusEvento(),
                 eventoModel.getIngressos().stream()
-                        .map(IngressoResponse::fromModel)
+                        .map(TipoIngressoResponse::fromModel)
                         .toList()
         );
     }
