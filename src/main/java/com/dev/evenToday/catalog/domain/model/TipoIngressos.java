@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 @Entity
@@ -16,7 +17,7 @@ public class TipoIngressos {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;
 
-    private Double valor;
+    private BigDecimal valor;
     private String modalidade;
 
     @ManyToOne(cascade = CascadeType.PERSIST)

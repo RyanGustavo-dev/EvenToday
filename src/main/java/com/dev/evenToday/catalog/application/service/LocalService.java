@@ -26,6 +26,8 @@ public class LocalService {
         localModel.setBairro(req.bairro());
         localModel.setCidade(req.cidade());
         localModel.setEstado(req.estado());
+        localModel.setNumero(req.numero());
+        localModel.setCep(req.cep());
         return LocalResponse.from(repository.save(localModel));
     }
 

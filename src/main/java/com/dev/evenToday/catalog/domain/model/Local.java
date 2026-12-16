@@ -27,6 +27,10 @@ public class Local {
 
     private String estado;
 
+    private String numero;
+
+    private String cep;
+
     @OneToMany(mappedBy = "local")
     private List<Eventos> eventoList;
 
