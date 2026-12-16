@@ -11,7 +11,9 @@ public record LocalResponse(
         String logradouro,
         String bairro,
         String cidade,
-        String estado
+        String estado,
+        String numero,
+        String cep
         ) {
 
     public static LocalResponse from(Local local) {
@@ -21,7 +23,9 @@ public record LocalResponse(
                 local.getLogradouro(),
                 local.getBairro(),
                 local.getCidade(),
-                local.getEstado()
+                local.getEstado(),
+                local.getNumero(),
+                local.getCep()
         );
     }
 

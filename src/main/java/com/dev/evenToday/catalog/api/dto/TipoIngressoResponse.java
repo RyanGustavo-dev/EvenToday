@@ -2,11 +2,12 @@ package com.dev.evenToday.catalog.api.dto;
 
 import com.dev.evenToday.catalog.domain.model.TipoIngressos;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 public record TipoIngressoResponse(
         UUID id,
-        Double valor,
+        BigDecimal valor,
         String modalidade,
         String tipoIngressos
         )

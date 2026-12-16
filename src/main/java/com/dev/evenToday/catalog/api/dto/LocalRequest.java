@@ -3,6 +3,10 @@ package com.dev.evenToday.catalog.api.dto;
 import jakarta.validation.constraints.NotBlank;
 
 public record LocalRequest (
+        @NotBlank(message = "Número não pode ser nulo!")
+        String numero,
+        @NotBlank(message = "CEP não pode ser nulo!")
+        String cep,
         @NotBlank(message = "Nome não pode ser nulo!")
         String nome,
         @NotBlank(message = "Logradouro não pode ser nulo!")
