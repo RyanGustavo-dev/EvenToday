@@ -8,6 +8,7 @@ import com.dev.evenToday.catalog.domain.repository.EventoRepository;
 import com.dev.evenToday.catalog.domain.repository.LocalRepository;
 
 
+import com.dev.evenToday.shared.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -36,7 +37,7 @@ public class EventoService {
     @Transactional
     public EventoResponse updateEvento(UUID id, EventoUpdate request) {
         var eventoModel = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Evento não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Evento não encontrado"));
 
         eventoMapper.updateEntity(request, eventoModel);
         return EventoResponse.fromModel(eventoModel);
@@ -51,7 +52,7 @@ public class EventoService {
         eventoModel.setCapacidade(request.capacidade());
         eventoModel.setStatusEvento(StatusEvento.valueOf(request.statusEvento()));
         eventoModel.setLocal(localRepository.findById(request.localId())
-                .orElseThrow(() -> new RuntimeException("Local não encontrado")));
+                .orElseThrow(() -> new ResourceNotFoundException("Local não encontrado")));
         var savedEvento = repository.save(eventoModel);
         return EventoResponse.fromModel(savedEvento);
     }
@@ -64,7 +65,7 @@ public class EventoService {
     @Transactional
     private EventoWithIngressosResponse getEventoById(UUID id) {
         var eventoModel = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Evento não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Evento não encontrado"));
         return EventoWithIngressosResponse.fromModel(
                 eventoModel.getId(),
                 eventoModel.getNome(),

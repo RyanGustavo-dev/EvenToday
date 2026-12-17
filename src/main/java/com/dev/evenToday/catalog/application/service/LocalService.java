@@ -5,6 +5,7 @@ import com.dev.evenToday.catalog.domain.model.Local;
 import com.dev.evenToday.catalog.domain.repository.LocalRepository;
 import com.dev.evenToday.catalog.api.dto.LocalRequest;
 import com.dev.evenToday.catalog.api.dto.LocalResponse;
+import com.dev.evenToday.shared.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -44,7 +45,7 @@ public class LocalService {
     @Transactional
     public LocalResponse update(UUID id, LocalRequest req){
         var localModel = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Local não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Local não encontrado"));
         localModel.setNome(req.nome());
         localModel.setLogradouro(req.logradouro());
         localModel.setBairro(req.bairro());
@@ -63,6 +64,6 @@ public class LocalService {
     @Transactional
     private LocalResponse findById(UUID id){
         return LocalResponse.from(repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Local não encontrado")));
+                .orElseThrow(() -> new ResourceNotFoundException("Local não encontrado")));
     }
 }
