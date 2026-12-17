@@ -5,9 +5,12 @@ import com.dev.evenToday.catalog.domain.repository.EventoRepository;
 import com.dev.evenToday.catalog.domain.repository.TipoIngressosRepository;
 import com.dev.evenToday.catalog.api.dto.TipoIngressosRequest;
 import com.dev.evenToday.catalog.api.dto.TipoIngressosWithEventoResponse;
+import com.dev.evenToday.shared.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.UUID;
@@ -33,12 +36,12 @@ public class TipoIngressosService {
     @Transactional
     public TipoIngressosWithEventoResponse updateIngresso(UUID id, TipoIngressosRequest req) {
         var ingressosModel = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Ingresso não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Ingresso não encontrado"));
         ingressosModel.setValor(req.valor());
         ingressosModel.setModalidade(req.modalidade());
         ingressosModel.setTipoIngresso(req.tipoIngressos());
         ingressosModel.setEvento(eventoRepository.findById(req.eventoId())
-                .orElseThrow(() -> new RuntimeException("Evento não encontrado")));
+                .orElseThrow(() -> new ResourceNotFoundException("Ingresso não encontrado")));
         var updatedIngresso = repository.save(ingressosModel);
         return TipoIngressosWithEventoResponse.fromModel(updatedIngresso);
     }
@@ -51,7 +54,7 @@ public class TipoIngressosService {
         ingressosModel.setModalidade(req.modalidade());
         ingressosModel.setTipoIngresso(req.tipoIngressos());
         ingressosModel.setEvento(eventoRepository.findById(req.eventoId())
-                .orElseThrow(() -> new RuntimeException("Evento não encontrado")));
+                .orElseThrow(() -> new ResourceNotFoundException("Ingresso não encontrado")));
         var savedIngresso = repository.save(ingressosModel);
         return TipoIngressosWithEventoResponse.fromModel(savedIngresso);
     }
@@ -64,7 +67,7 @@ public class TipoIngressosService {
     @Transactional
     private TipoIngressosWithEventoResponse findId(UUID id) {
         var ingressosModel = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Ingresso não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Ingresso não encontrado"));
         return TipoIngressosWithEventoResponse.fromModel(ingressosModel);
     }
 }
