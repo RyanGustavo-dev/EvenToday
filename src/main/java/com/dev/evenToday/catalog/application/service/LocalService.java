@@ -9,6 +9,7 @@ import com.dev.evenToday.catalog.api.dto.LocalRequest;
 import com.dev.evenToday.catalog.api.dto.LocalResponse;
 import com.dev.evenToday.shared.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -55,11 +56,12 @@ public class LocalService {
 
     }
 
-
-
     @Transactional
-    public void delete(UUID id){
-        repository.deleteById(id);
+    public ResponseEntity<String> deleteById(UUID id){
+        var localModel = repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Evento não encontrado"));
+        repository.delete(localModel);
+        return ResponseEntity.ok("Local deletado com sucesso");
     }
 
     @Transactional

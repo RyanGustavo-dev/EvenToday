@@ -10,6 +10,7 @@ import com.dev.evenToday.catalog.api.dto.TipoIngressosWithEventoResponse;
 import com.dev.evenToday.shared.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -64,8 +65,11 @@ public class TipoIngressosService {
     }
 
     @Transactional
-    public void delteIngressosByEventoId(UUID id) {
-        repository.deleteById(id);
+    public ResponseEntity<String> deleteIngressosById(UUID id) {
+        var ingressosModel = repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Ingresso não encontrado"));
+        repository.delete(ingressosModel);
+        return ResponseEntity.ok("Ingresso deletado com sucesso");
     }
 
     @Transactional

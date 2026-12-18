@@ -7,6 +7,8 @@ import com.dev.evenToday.catalog.api.dto.TipoIngressosRequest;
 import com.dev.evenToday.catalog.api.dto.TipoIngressosWithEventoResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -30,8 +32,8 @@ public class IngressosController {
     }
 
     @DeleteMapping("/{id}")
-    public void deleteIngresso(@PathVariable UUID id){
-        service.delteIngressosByEventoId(id);
+    public ResponseEntity<String> deleteIngresso(@PathVariable UUID id){
+        return service.deleteIngressosById(id);
     }
 
     @PutMapping("/{id}")
@@ -40,8 +42,8 @@ public class IngressosController {
     }
 
     @PostMapping
-    public TipoIngressosWithEventoResponse createIngresso(@Valid @RequestBody TipoIngressosRequest req) {
-        return service.create(req);
+    public ResponseEntity<TipoIngressosWithEventoResponse> createIngresso(@Valid @RequestBody TipoIngressosRequest req) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(req));
     }
 
 

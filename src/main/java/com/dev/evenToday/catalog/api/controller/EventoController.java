@@ -7,6 +7,8 @@ import com.dev.evenToday.catalog.api.dto.EventoUpdate;
 import com.dev.evenToday.catalog.api.dto.EventoWithIngressosResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -36,14 +38,14 @@ public class EventoController {
     }
 
     @PostMapping
-    public EventoResponse createEvento(@Valid @RequestBody EventoRequest request)
+    public ResponseEntity<EventoResponse> createEvento(@Valid @RequestBody EventoRequest request)
     {
-        return eventoService.createEvento(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(eventoService.createEvento(request));
     }
 
     @DeleteMapping("/{id}")
-    public void deleteEvento(@PathVariable UUID id) {
-        eventoService.deleteEventoById(id);
+    public ResponseEntity<String> deleteEvento(@PathVariable UUID id) {
+       return eventoService.deleteEventoById(id);
     }
 
 
