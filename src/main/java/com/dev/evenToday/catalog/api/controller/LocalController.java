@@ -1,10 +1,13 @@
 package com.dev.evenToday.catalog.api.controller;
 
+import com.dev.evenToday.catalog.api.dto.LocalUpdate;
 import com.dev.evenToday.catalog.application.service.LocalService;
 import com.dev.evenToday.catalog.api.dto.LocalRequest;
 import com.dev.evenToday.catalog.api.dto.LocalResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -28,18 +31,18 @@ public class LocalController {
     }
 
     @DeleteMapping("/{id}")
-    public void deleteLocal(@PathVariable UUID id) {
-        localService.delete(id);
+    public ResponseEntity<String> deleteLocal(@PathVariable UUID id) {
+        return localService.deleteById(id);
     }
 
     @PostMapping
-    public LocalResponse createLocal(@Valid @RequestBody LocalRequest localRequest){
-        return localService.create(localRequest);
+    public ResponseEntity<LocalResponse> createLocal(@Valid @RequestBody LocalRequest localRequest){
+        return ResponseEntity.status(HttpStatus.CREATED).body(localService.create(localRequest));
     }
 
     @PutMapping("/{id}")
-    public LocalResponse updateLocal(@Valid @RequestBody LocalRequest localRequest, @PathVariable UUID id){
-        return localService.update(id, localRequest);
+    public LocalResponse updateLocal(@Valid @RequestBody LocalUpdate req, @PathVariable UUID id){
+        return localService.update(id, req);
     }
 
 }

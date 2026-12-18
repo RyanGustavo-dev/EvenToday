@@ -10,6 +10,7 @@ import com.dev.evenToday.catalog.domain.repository.LocalRepository;
 
 import com.dev.evenToday.shared.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -39,7 +40,12 @@ public class EventoService {
         var eventoModel = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Evento não encontrado"));
 
+        var local = localRepository.findById(request.localId())
+                .orElseThrow(() -> new ResourceNotFoundException("Local não encontrado"));
+
+
         eventoMapper.updateEntity(request, eventoModel);
+        eventoModel.setLocal(local);
         return EventoResponse.fromModel(eventoModel);
     }
 
@@ -58,8 +64,11 @@ public class EventoService {
     }
 
     @Transactional
-    public void deleteEventoById(UUID id) {
-        repository.deleteById(id);
+    public ResponseEntity<String> deleteEventoById(UUID id) {
+        var eventoModel = repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Evento não encontrado"));
+        repository.delete(eventoModel);
+        return ResponseEntity.ok("Evento deletado com sucesso");
     }
 
     @Transactional
