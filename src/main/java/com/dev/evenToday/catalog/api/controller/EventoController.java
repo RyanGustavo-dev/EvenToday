@@ -29,7 +29,7 @@ public class EventoController {
         return eventoService.getAlls();
     }
 
-    @PatchMapping("/{id}")
+    @PutMapping("/{id}")
     public EventoResponse updateEvento(@PathVariable UUID id, @Valid @RequestBody EventoUpdate request)
     {
         return eventoService.updateEvento(id, request);

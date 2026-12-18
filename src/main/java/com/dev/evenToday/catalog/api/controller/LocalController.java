@@ -1,5 +1,6 @@
 package com.dev.evenToday.catalog.api.controller;
 
+import com.dev.evenToday.catalog.api.dto.LocalUpdate;
 import com.dev.evenToday.catalog.application.service.LocalService;
 import com.dev.evenToday.catalog.api.dto.LocalRequest;
 import com.dev.evenToday.catalog.api.dto.LocalResponse;
@@ -38,8 +39,8 @@ public class LocalController {
     }
 
     @PutMapping("/{id}")
-    public LocalResponse updateLocal(@Valid @RequestBody LocalRequest localRequest, @PathVariable UUID id){
-        return localService.update(id, localRequest);
+    public LocalResponse updateLocal(@Valid @RequestBody LocalUpdate req, @PathVariable UUID id){
+        return localService.update(id, req);
     }
 
 }

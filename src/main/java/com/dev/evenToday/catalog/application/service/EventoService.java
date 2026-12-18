@@ -39,7 +39,12 @@ public class EventoService {
         var eventoModel = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Evento não encontrado"));
 
+        var local = localRepository.findById(request.localId())
+                .orElseThrow(() -> new ResourceNotFoundException("Local não encontrado"));
+
+
         eventoMapper.updateEntity(request, eventoModel);
+        eventoModel.setLocal(local);
         return EventoResponse.fromModel(eventoModel);
     }
 

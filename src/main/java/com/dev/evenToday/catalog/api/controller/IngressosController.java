@@ -1,6 +1,7 @@
 package com.dev.evenToday.catalog.api.controller;
 
 
+import com.dev.evenToday.catalog.api.dto.TipoIngressoUpdate;
 import com.dev.evenToday.catalog.application.service.TipoIngressosService;
 import com.dev.evenToday.catalog.api.dto.TipoIngressosRequest;
 import com.dev.evenToday.catalog.api.dto.TipoIngressosWithEventoResponse;
@@ -34,7 +35,7 @@ public class IngressosController {
     }
 
     @PutMapping("/{id}")
-    public TipoIngressosWithEventoResponse updateIngresso(@PathVariable UUID id, @Valid @RequestBody TipoIngressosRequest req) {
+    public TipoIngressosWithEventoResponse updateIngresso(@PathVariable UUID id, @Valid @RequestBody TipoIngressoUpdate req) {
         return service.updateIngresso(id, req);
     }
 

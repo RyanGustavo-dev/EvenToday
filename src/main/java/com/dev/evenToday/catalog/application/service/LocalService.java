@@ -1,6 +1,8 @@
 package com.dev.evenToday.catalog.application.service;
 
 
+import com.dev.evenToday.catalog.api.dto.LocalUpdate;
+import com.dev.evenToday.catalog.application.service.mapper.LocalMapper;
 import com.dev.evenToday.catalog.domain.model.Local;
 import com.dev.evenToday.catalog.domain.repository.LocalRepository;
 import com.dev.evenToday.catalog.api.dto.LocalRequest;
@@ -18,6 +20,7 @@ import java.util.UUID;
 public class LocalService {
 
     private final LocalRepository repository;
+    private final LocalMapper mapper;
 
     @Transactional
     public LocalResponse create(LocalRequest req){
@@ -43,15 +46,13 @@ public class LocalService {
     }
 
     @Transactional
-    public LocalResponse update(UUID id, LocalRequest req){
+    public LocalResponse update(UUID id, LocalUpdate req){
         var localModel = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Local não encontrado"));
-        localModel.setNome(req.nome());
-        localModel.setLogradouro(req.logradouro());
-        localModel.setBairro(req.bairro());
-        localModel.setCidade(req.cidade());
-        localModel.setEstado(req.estado());
-        return LocalResponse.from(repository.save(localModel));
+
+        mapper.updateEntity(req, localModel);
+        return LocalResponse.from(localModel);
+
     }
 
 

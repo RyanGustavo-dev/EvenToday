@@ -1,5 +1,7 @@
 package com.dev.evenToday.catalog.application.service;
 
+import com.dev.evenToday.catalog.api.dto.TipoIngressoUpdate;
+import com.dev.evenToday.catalog.application.service.mapper.TipoIngressosMapper;
 import com.dev.evenToday.catalog.domain.model.TipoIngressos;
 import com.dev.evenToday.catalog.domain.repository.EventoRepository;
 import com.dev.evenToday.catalog.domain.repository.TipoIngressosRepository;
@@ -21,6 +23,7 @@ public class TipoIngressosService {
 
     private final TipoIngressosRepository repository;
     private final EventoRepository eventoRepository;
+    private final TipoIngressosMapper mapper;
 
 
     @Transactional
@@ -34,16 +37,17 @@ public class TipoIngressosService {
     }
 
     @Transactional
-    public TipoIngressosWithEventoResponse updateIngresso(UUID id, TipoIngressosRequest req) {
+    public TipoIngressosWithEventoResponse updateIngresso(UUID id, TipoIngressoUpdate req) {
         var ingressosModel = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Ingresso não encontrado"));
-        ingressosModel.setValor(req.valor());
-        ingressosModel.setModalidade(req.modalidade());
-        ingressosModel.setTipoIngresso(req.tipoIngressos());
-        ingressosModel.setEvento(eventoRepository.findById(req.eventoId())
-                .orElseThrow(() -> new ResourceNotFoundException("Ingresso não encontrado")));
-        var updatedIngresso = repository.save(ingressosModel);
-        return TipoIngressosWithEventoResponse.fromModel(updatedIngresso);
+
+        var evento = eventoRepository.findById(req.eventoId())
+                .orElseThrow(() -> new ResourceNotFoundException("Evento não encontrado"));
+
+
+        mapper.updateEntity(req, ingressosModel);
+        ingressosModel.setEvento(evento);
+        return TipoIngressosWithEventoResponse.fromModel(ingressosModel);
     }
 
 
