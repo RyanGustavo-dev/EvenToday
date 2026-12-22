@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotNull;
 import java.time.Instant;
 import java.util.UUID;
 
-public record EventoRequest(
+public record EventRequest(
         @NotBlank(message = "Nome do evento não pode ser nulo!")
         String nome,
        String descricao,

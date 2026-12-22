@@ -49,7 +49,7 @@ public class LocalService {
     @Transactional
     public LocalResponse update(UUID id, LocalUpdate req){
         var localModel = repository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Local não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Local not found"));
 
         mapper.updateEntity(req, localModel);
         return LocalResponse.from(localModel);
@@ -59,14 +59,14 @@ public class LocalService {
     @Transactional
     public ResponseEntity<String> deleteById(UUID id){
         var localModel = repository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Evento não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Local not found"));
         repository.delete(localModel);
-        return ResponseEntity.ok("Local deletado com sucesso");
+        return ResponseEntity.ok("Local deleted successfully");
     }
 
     @Transactional
     private LocalResponse findById(UUID id){
         return LocalResponse.from(repository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Local não encontrado")));
+                .orElseThrow(() -> new ResourceNotFoundException("Local not found")));
     }
 }

@@ -11,7 +11,7 @@ import java.util.UUID;
 @Table(name = "tipo_ingressos")
 @Getter
 @Setter
-public class TipoIngressos {
+public class TicketType {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)

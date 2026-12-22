@@ -2,7 +2,7 @@ package com.dev.evenToday.catalog.api.controller;
 
 
 import com.dev.evenToday.catalog.api.dto.TipoIngressoUpdate;
-import com.dev.evenToday.catalog.application.service.TipoIngressosService;
+import com.dev.evenToday.catalog.application.service.TicketTypeService;
 import com.dev.evenToday.catalog.api.dto.TipoIngressosRequest;
 import com.dev.evenToday.catalog.api.dto.TipoIngressosWithEventoResponse;
 import jakarta.validation.Valid;
@@ -17,9 +17,9 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/ingressos")
 @RequiredArgsConstructor
-public class IngressosController {
+public class TicketTypeController {
 
-    private final TipoIngressosService service;
+    private final TicketTypeService service;
 
     @GetMapping
     public List<TipoIngressosWithEventoResponse> getAllIngressos() {

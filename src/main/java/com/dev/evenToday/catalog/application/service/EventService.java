@@ -3,8 +3,8 @@ package com.dev.evenToday.catalog.application.service;
 import com.dev.evenToday.catalog.api.dto.*;
 import com.dev.evenToday.catalog.application.service.mapper.EventoMapper;
 import com.dev.evenToday.catalog.domain.model.Eventos;
-import com.dev.evenToday.catalog.domain.enums.StatusEvento;
-import com.dev.evenToday.catalog.domain.repository.EventoRepository;
+import com.dev.evenToday.catalog.domain.enums.StatusEvent;
+import com.dev.evenToday.catalog.domain.repository.EventRepository;
 import com.dev.evenToday.catalog.domain.repository.LocalRepository;
 
 
@@ -19,69 +19,69 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-public class EventoService {
+public class EventService {
 
-    private final EventoRepository repository;
+    private final EventRepository repository;
     private final LocalRepository localRepository;
     private final EventoMapper eventoMapper;
 
     @Transactional
-    public EventoWithIngressosResponse getById(UUID id) {
-        return getEventoById(id);
+    public EventWithIngressosResponse getById(UUID id) {
+        return getEventById(id);
     }
 
     @Transactional
-    public List<EventoWithIngressosResponse> getAlls() {
-        return EventoWithIngressosResponse.fromModel(repository.findAll());
+    public List<EventWithIngressosResponse> getEvents() {
+        return EventWithIngressosResponse.fromModel(repository.findAll());
     }
 
     @Transactional
-    public EventoResponse updateEvento(UUID id, EventoUpdate request) {
+    public EventResponse updateEvent(UUID id, EventUpdate request) {
         var eventoModel = repository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Evento não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Event not found"));
 
         var local = localRepository.findById(request.localId())
-                .orElseThrow(() -> new ResourceNotFoundException("Local não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Local not found"));
 
 
         eventoMapper.updateEntity(request, eventoModel);
         eventoModel.setLocal(local);
-        return EventoResponse.fromModel(eventoModel);
+        return EventResponse.fromModel(eventoModel);
     }
 
     @Transactional
-    public EventoResponse createEvento(EventoRequest request) {
+    public EventResponse createEvent(EventRequest request) {
         var eventoModel = new Eventos();
         eventoModel.setNome(request.nome());
         eventoModel.setData_evento(request.dataEvento());
         eventoModel.setDescricao(request.descricao());
         eventoModel.setCapacidade(request.capacidade());
         eventoModel.setLocal(localRepository.findById(request.localId())
-                .orElseThrow(() -> new ResourceNotFoundException("Local não encontrado")));
+                .orElseThrow(() -> new ResourceNotFoundException("Local not found")));
         var savedEvento = repository.save(eventoModel);
-        return EventoResponse.fromModel(savedEvento);
+        return EventResponse.fromModel(savedEvento);
     }
 
     @Transactional
-    public ResponseEntity<String> deleteEventoById(UUID id) {
+    public ResponseEntity<String> deleteEventById(UUID id) {
         var eventoModel = repository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Evento não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Evento not found"));
         repository.delete(eventoModel);
-        return ResponseEntity.ok("Evento deletado com sucesso");
+        return ResponseEntity.ok("Event deleted successfully");
     }
 
     @Transactional
-    private EventoWithIngressosResponse getEventoById(UUID id) {
+    private EventWithIngressosResponse getEventById(UUID id) {
         var eventoModel = repository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Evento não encontrado"));
-        return EventoWithIngressosResponse.fromModel(
+                .orElseThrow(() -> new ResourceNotFoundException("Evento not found"));
+        return EventWithIngressosResponse.fromModel(
                 eventoModel.getId(),
                 eventoModel.getNome(),
                 eventoModel.getData_evento(),
                 eventoModel.getDescricao(),
                 eventoModel.getCapacidade(),
                 LocalResponse.from(eventoModel.getLocal()),
-                eventoModel.getStatusEvento(),
+                eventoModel.getStatusEvent(),
                 eventoModel.getIngressos().stream()
                         .map(TipoIngressoResponse::fromModel)
                         .toList()
@@ -89,26 +89,26 @@ public class EventoService {
     }
 
     @Transactional
-    public EventoResponse publicEvent(UUID id){
-        return alterStatus(id, StatusEvento.DISPONIVEL);
+    public EventResponse publicEvent(UUID id){
+        return alterStatus(id, StatusEvent.DISPONIVEL);
     }
 
     @Transactional
-    public EventoResponse cancelEvent(UUID id){
-        return alterStatus(id, StatusEvento.CANCELADO);
+    public EventResponse cancelEvent(UUID id){
+        return alterStatus(id, StatusEvent.CANCELADO);
     }
 
     @Transactional
-    public EventoResponse endEvent(UUID id){
-        return alterStatus(id, StatusEvento.FINALIZADO);
+    public EventResponse endEvent(UUID id){
+        return alterStatus(id, StatusEvent.FINALIZADO);
     }
 
 
     @Transactional
-    public EventoResponse alterStatus(UUID id, StatusEvento statusEvento){
+    public EventResponse alterStatus(UUID id, StatusEvent statusEvent){
         var eventoModel = repository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Evento não encontrado"));
-        eventoModel.setStatusEvento(statusEvento);
-        return EventoResponse.fromModel(eventoModel);
+                .orElseThrow(() -> new ResourceNotFoundException("Evento not found"));
+        eventoModel.setStatusEvent(statusEvent);
+        return EventResponse.fromModel(eventoModel);
     }
 }

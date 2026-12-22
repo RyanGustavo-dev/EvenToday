@@ -1,10 +1,7 @@
 package com.dev.evenToday.catalog.api.controller;
 
-import com.dev.evenToday.catalog.application.service.EventoService;
-import com.dev.evenToday.catalog.api.dto.EventoRequest;
-import com.dev.evenToday.catalog.api.dto.EventoResponse;
-import com.dev.evenToday.catalog.api.dto.EventoUpdate;
-import com.dev.evenToday.catalog.api.dto.EventoWithIngressosResponse;
+import com.dev.evenToday.catalog.api.dto.*;
+import com.dev.evenToday.catalog.application.service.EventService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,49 +16,49 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class EventoController {
 
-    private final EventoService eventoService;
+    private final EventService eventService;
 
     @GetMapping("/{id}")
-    public EventoWithIngressosResponse getEventoById(@PathVariable UUID id) {
-        return eventoService.getById(id);
+    public EventWithIngressosResponse getEventById(@PathVariable UUID id) {
+        return eventService.getById(id);
     }
 
     @GetMapping
-    public List<EventoWithIngressosResponse> getEventos() {
-        return eventoService.getAlls();
+    public List<EventWithIngressosResponse> getEvents() {
+        return eventService.getEvents();
     }
 
     @PutMapping("/{id}")
-    public EventoResponse updateEvento(@PathVariable UUID id, @Valid @RequestBody EventoUpdate request)
+    public EventResponse updateEvent(@PathVariable UUID id, @Valid @RequestBody EventUpdate request)
     {
-        return eventoService.updateEvento(id, request);
+        return eventService.updateEvent(id, request);
     }
 
     @PostMapping
-    public ResponseEntity<EventoResponse> createEvento(@Valid @RequestBody EventoRequest request)
+    public ResponseEntity<EventResponse> createEvent(@Valid @RequestBody EventRequest request)
     {
-        return ResponseEntity.status(HttpStatus.CREATED).body(eventoService.createEvento(request));
+        return ResponseEntity.status(HttpStatus.CREATED).body(eventService.createEvent(request));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteEvento(@PathVariable UUID id) {
-       return eventoService.deleteEventoById(id);
+    public ResponseEntity<String> deleteEvent(@PathVariable UUID id) {
+       return eventService.deleteEventById(id);
     }
 
 
     @PostMapping("/{id}/publicar")
-    public EventoResponse publicarEvento(@PathVariable UUID id) {
-        return eventoService.publicEvent(id);
+    public EventResponse publicEvent(@PathVariable UUID id) {
+        return eventService.publicEvent(id);
     }
 
     @PostMapping("/{id}/cancelar")
-    public EventoResponse cancelarEvento(@PathVariable UUID id) {
-        return eventoService.cancelEvent(id);
+    public EventResponse cancelEvent(@PathVariable UUID id) {
+        return eventService.cancelEvent(id);
     }
 
     @PostMapping("/{id}/finalizar")
-    public EventoResponse finalizarEvento(@PathVariable UUID id) {
-        return eventoService.endEvent(id);
+    public EventResponse endEvent(@PathVariable UUID id) {
+        return eventService.endEvent(id);
     }
 
 }

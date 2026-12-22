@@ -1,6 +1,6 @@
 package com.dev.evenToday.catalog.api.dto;
 
-import com.dev.evenToday.catalog.domain.model.TipoIngressos;
+import com.dev.evenToday.catalog.domain.model.TicketType;
 
 import java.math.BigDecimal;
 import java.util.UUID;
@@ -12,12 +12,12 @@ public record TipoIngressoResponse(
         String tipoIngressos
         )
 {
-    public static TipoIngressoResponse fromModel(TipoIngressos tipoIngressos) {
+    public static TipoIngressoResponse fromModel(TicketType ticketType) {
         return new TipoIngressoResponse(
-                tipoIngressos.getId(),
-                tipoIngressos.getValor(),
-                tipoIngressos.getModalidade(),
-                tipoIngressos.getTipoIngresso()
+                ticketType.getId(),
+                ticketType.getValor(),
+                ticketType.getModalidade(),
+                ticketType.getTipoIngresso()
         );
     }
 }

@@ -4,7 +4,7 @@ package com.dev.evenToday.catalog.api.dto;
 import java.time.Instant;
 import java.util.UUID;
 
-public record EventoUpdate (
+public record EventUpdate(
         String nome,
         String descricao,
         Integer capacidade,

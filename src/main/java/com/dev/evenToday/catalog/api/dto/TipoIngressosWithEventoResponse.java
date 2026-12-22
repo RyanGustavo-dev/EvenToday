@@ -1,6 +1,6 @@
 package com.dev.evenToday.catalog.api.dto;
 
-import com.dev.evenToday.catalog.domain.model.TipoIngressos;
+import com.dev.evenToday.catalog.domain.model.TicketType;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -11,19 +11,19 @@ public record TipoIngressosWithEventoResponse(
         BigDecimal valor,
         String modalidade,
         String tipoIngressos,
-        EventoResponse eventoResponse
+        EventResponse eventResponse
 ) {
-    public static TipoIngressosWithEventoResponse fromModel(TipoIngressos tipoIngressos) {
+    public static TipoIngressosWithEventoResponse fromModel(TicketType ticketType) {
         return new TipoIngressosWithEventoResponse(
-                tipoIngressos.getId(),
-                tipoIngressos.getValor(),
-                tipoIngressos.getModalidade(),
-                tipoIngressos.getTipoIngresso(),
-                EventoResponse.fromModel(tipoIngressos.getEvento())
+                ticketType.getId(),
+                ticketType.getValor(),
+                ticketType.getModalidade(),
+                ticketType.getTipoIngresso(),
+                EventResponse.fromModel(ticketType.getEvento())
         );
     }
 
-    public static List<TipoIngressosWithEventoResponse> fromList(List<TipoIngressos> tipoIngressos) {
+    public static List<TipoIngressosWithEventoResponse> fromList(List<TicketType> tipoIngressos) {
         return tipoIngressos.stream().map(TipoIngressosWithEventoResponse::fromModel).toList();
     }
 }
