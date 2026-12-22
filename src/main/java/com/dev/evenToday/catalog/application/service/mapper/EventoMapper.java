@@ -16,6 +16,7 @@ public interface EventoMapper {
     @Mapping(target = "nome", source = "nome")
     @Mapping(target = "data_evento", source = "data_evento")
     @Mapping(target = "local", source = "localId")
+    @Mapping(target = "statusEvento", ignore = true)
     void updateEntity(
             EventoUpdate dto,
             @MappingTarget Eventos entity
