@@ -1,7 +1,10 @@
 package com.dev.evenToday.catalog.domain.model;
 
 import com.dev.evenToday.catalog.domain.enums.StatusEvento;
+import com.dev.evenToday.shared.exception.TransictionStatusInvalidException;
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -11,8 +14,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "eventos")
-@Getter
-@Setter
+@Data
 public class Eventos {
 
     @Id
@@ -28,7 +30,8 @@ public class Eventos {
     private Instant data_evento;
 
     @Enumerated(EnumType.STRING)
-    private StatusEvento statusEvento;
+    @Setter(AccessLevel.NONE)
+    private StatusEvento statusEvento = StatusEvento.RASCUNHO;
 
     @OneToMany(mappedBy = "evento")
     private List<TipoIngressos> ingressos;
@@ -36,4 +39,12 @@ public class Eventos {
     @ManyToOne(cascade = CascadeType.PERSIST)
     @JoinColumn(name="local_id")
     private Local local;
+
+    public void setStatusEvento(StatusEvento statusEvento) {
+        if(!this.statusEvento.isTransition(statusEvento)) {
+            throw new TransictionStatusInvalidException("Transição de status inválida: "
+                    + this.statusEvento + " para " + statusEvento);
+        }
+        this.statusEvento = statusEvento;
+    }
 }

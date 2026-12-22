@@ -49,4 +49,19 @@ public class EventoController {
     }
 
 
+    @PostMapping("/{id}/publicar")
+    public EventoResponse publicarEvento(@PathVariable UUID id) {
+        return eventoService.publicEvent(id);
+    }
+
+    @PostMapping("/{id}/cancelar")
+    public EventoResponse cancelarEvento(@PathVariable UUID id) {
+        return eventoService.cancelEvent(id);
+    }
+
+    @PostMapping("/{id}/finalizar")
+    public EventoResponse finalizarEvento(@PathVariable UUID id) {
+        return eventoService.endEvent(id);
+    }
+
 }

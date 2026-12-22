@@ -56,7 +56,6 @@ public class EventoService {
         eventoModel.setData_evento(request.dataEvento());
         eventoModel.setDescricao(request.descricao());
         eventoModel.setCapacidade(request.capacidade());
-        eventoModel.setStatusEvento(StatusEvento.valueOf(request.statusEvento()));
         eventoModel.setLocal(localRepository.findById(request.localId())
                 .orElseThrow(() -> new ResourceNotFoundException("Local não encontrado")));
         var savedEvento = repository.save(eventoModel);
@@ -87,5 +86,29 @@ public class EventoService {
                         .map(TipoIngressoResponse::fromModel)
                         .toList()
         );
+    }
+
+    @Transactional
+    public EventoResponse publicEvent(UUID id){
+        return alterStatus(id, StatusEvento.DISPONIVEL);
+    }
+
+    @Transactional
+    public EventoResponse cancelEvent(UUID id){
+        return alterStatus(id, StatusEvento.CANCELADO);
+    }
+
+    @Transactional
+    public EventoResponse endEvent(UUID id){
+        return alterStatus(id, StatusEvento.FINALIZADO);
+    }
+
+
+    @Transactional
+    public EventoResponse alterStatus(UUID id, StatusEvento statusEvento){
+        var eventoModel = repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Evento não encontrado"));
+        eventoModel.setStatusEvento(statusEvento);
+        return EventoResponse.fromModel(eventoModel);
     }
 }

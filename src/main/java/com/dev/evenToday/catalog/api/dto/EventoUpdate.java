@@ -9,7 +9,6 @@ public record EventoUpdate (
         String descricao,
         Integer capacidade,
         Instant data_evento,
-        String statusEvento,
         UUID localId
 ){
 }

@@ -17,9 +17,7 @@ public record EventoRequest(
        UUID localId,
        @NotNull(message = "Data do evento não pode ser nula!")
        @Future(message = "Data do evento deve ser no futuro!")
-       Instant dataEvento,
-       @NotBlank(message = "Status do evento não pode ser nulo!")
-       String statusEvento
+       Instant dataEvento
 )
 
 {}
