@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 @Entity
-@Table(name = "tipo_ingressos")
+@Table(name = "ticket_types")
 @Getter
 @Setter
 public class TicketType {
@@ -17,12 +17,12 @@ public class TicketType {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;
 
-    private BigDecimal valor;
-    private String modalidade;
+    private BigDecimal price;
+    private String modality;
 
     @ManyToOne(cascade = CascadeType.PERSIST)
-    @JoinColumn(name = "evento_id")
-    private Eventos evento;
+    @JoinColumn(name = "event_id")
+    private Event event;
 
-    private String tipoIngresso;
+    private String category;
 }

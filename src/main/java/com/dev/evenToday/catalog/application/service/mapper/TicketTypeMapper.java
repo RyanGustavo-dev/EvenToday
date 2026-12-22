@@ -1,31 +1,31 @@
 package com.dev.evenToday.catalog.application.service.mapper;
 
-import com.dev.evenToday.catalog.api.dto.TipoIngressoUpdate;
-import com.dev.evenToday.catalog.domain.model.Eventos;
+import com.dev.evenToday.catalog.api.dto.TicketTypeUpdate;
+import com.dev.evenToday.catalog.domain.model.Event;
 import com.dev.evenToday.catalog.domain.model.TicketType;
 import org.mapstruct.*;
 
 import java.util.UUID;
 
 @Mapper(componentModel = "spring")
-public interface TipoIngressosMapper {
+public interface TicketTypeMapper {
 
     @BeanMapping(
             nullValuePropertyMappingStrategy =
                     NullValuePropertyMappingStrategy.IGNORE
     )
-    @Mapping(target = "evento", source = "eventoId")
+    @Mapping(target = "event", source = "eventId")
     void updateEntity(
-            TipoIngressoUpdate dto,
+            TicketTypeUpdate dto,
             @MappingTarget TicketType entity
     );
 
-    default Eventos map(UUID eventoId){
-        if(eventoId == null){
+    default Event map(UUID eventId){
+        if(eventId == null){
             return null;
         }
-        Eventos evento = new Eventos();
-        evento.setId(eventoId);
-        return evento;
+        Event event = new Event();
+        event.setId(eventId);
+        return event;
     }
 }

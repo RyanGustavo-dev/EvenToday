@@ -9,15 +9,15 @@ import java.util.UUID;
 
 public record EventRequest(
         @NotBlank(message = "Nome do evento não pode ser nulo!")
-        String nome,
-       String descricao,
+        String name,
+       String description,
        @NotNull(message = "Capacidade não pode ser nula!")
-       Integer capacidade,
+       Integer capacity,
        @NotNull(message = "Id do local não pode ser nulo!")
-       UUID localId,
+       UUID venueId,
        @NotNull(message = "Data do evento não pode ser nula!")
        @Future(message = "Data do evento deve ser no futuro!")
-       Instant dataEvento
+       Instant eventDate
 )
 
 {}

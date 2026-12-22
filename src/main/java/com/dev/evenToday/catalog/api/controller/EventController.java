@@ -12,19 +12,19 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/eventos")
+@RequestMapping("/events")
 @RequiredArgsConstructor
-public class EventoController {
+public class EventController {
 
     private final EventService eventService;
 
     @GetMapping("/{id}")
-    public EventWithIngressosResponse getEventById(@PathVariable UUID id) {
+    public EventWithTicketTypesResponse getEventById(@PathVariable UUID id) {
         return eventService.getById(id);
     }
 
     @GetMapping
-    public List<EventWithIngressosResponse> getEvents() {
+    public List<EventWithTicketTypesResponse> getEvents() {
         return eventService.getEvents();
     }
 
@@ -46,17 +46,17 @@ public class EventoController {
     }
 
 
-    @PostMapping("/{id}/publicar")
-    public EventResponse publicEvent(@PathVariable UUID id) {
-        return eventService.publicEvent(id);
+    @PostMapping("/{id}/publish")
+    public EventResponse publishEvent(@PathVariable UUID id) {
+        return eventService.publishEvent(id);
     }
 
-    @PostMapping("/{id}/cancelar")
+    @PostMapping("/{id}/cancel")
     public EventResponse cancelEvent(@PathVariable UUID id) {
         return eventService.cancelEvent(id);
     }
 
-    @PostMapping("/{id}/finalizar")
+    @PostMapping("/{id}/finish")
     public EventResponse endEvent(@PathVariable UUID id) {
         return eventService.endEvent(id);
     }

@@ -1,6 +1,6 @@
 package com.dev.evenToday.catalog.api.dto;
 
-import com.dev.evenToday.catalog.domain.model.Eventos;
+import com.dev.evenToday.catalog.domain.model.Event;
 import com.dev.evenToday.catalog.domain.enums.StatusEvent;
 
 import java.time.Instant;
@@ -9,27 +9,27 @@ import java.util.UUID;
 
 public record EventResponse(
         UUID id,
-        String nome,
-        Instant data_evento,
-        String descricao,
-        Integer capacidade,
-        LocalResponse localResponse,
+        String name,
+        Instant eventDate,
+        String description,
+        Integer capacity,
+        VenueResponse venueResponse,
         StatusEvent statusEvent
 ) {
-    public static EventResponse fromModel(Eventos eventos) {
+    public static EventResponse fromModel(Event event) {
         return new EventResponse(
-                eventos.getId(),
-                eventos.getNome(),
-                eventos.getData_evento(),
-                eventos.getDescricao(),
-                eventos.getCapacidade(),
-                LocalResponse.from(eventos.getLocal()),
-                eventos.getStatusEvent()
+                event.getId(),
+                event.getName(),
+                event.getEventDate(),
+                event.getDescription(),
+                event.getCapacity(),
+                VenueResponse.from(event.getVenue()),
+                event.getStatusEvent()
         );
     }
 
-    public static List<EventResponse> fromList(List<Eventos> eventos) {
-        return eventos.stream()
+    public static List<EventResponse> fromList(List<Event> events) {
+        return events.stream()
                 .map(EventResponse::fromModel)
                 .toList();
     }

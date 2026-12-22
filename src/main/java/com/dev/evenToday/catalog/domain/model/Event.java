@@ -12,32 +12,32 @@ import java.util.List;
 import java.util.UUID;
 
 @Entity
-@Table(name = "eventos")
+@Table(name = "events")
 @Data
-public class Eventos {
+public class Event {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;
 
-    private String nome;
+    private String name;
 
-    private String descricao;
+    private String description;
 
-    private Integer capacidade;
+    private Integer capacity;
 
-    private Instant data_evento;
+    private Instant eventDate;
 
     @Enumerated(EnumType.STRING)
     @Setter(AccessLevel.NONE)
-    private StatusEvent statusEvent = StatusEvent.RASCUNHO;
+    private StatusEvent statusEvent = StatusEvent.DRAFT;
 
-    @OneToMany(mappedBy = "evento")
-    private List<TicketType> ingressos;
+    @OneToMany(mappedBy = "event")
+    private List<TicketType> ticketTypes;
 
     @ManyToOne(cascade = CascadeType.PERSIST)
-    @JoinColumn(name="local_id")
-    private Local local;
+    @JoinColumn(name = "venue_id")
+    private Venue venue;
 
     public void setStatusEvent(StatusEvent statusEvent) {
         if(!this.statusEvent.isTransition(statusEvent)) {

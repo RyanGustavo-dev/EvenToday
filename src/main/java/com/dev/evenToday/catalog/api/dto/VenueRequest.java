@@ -2,20 +2,20 @@ package com.dev.evenToday.catalog.api.dto;
 
 import jakarta.validation.constraints.NotBlank;
 
-public record LocalRequest (
+public record VenueRequest (
         @NotBlank(message = "Número não pode ser nulo!")
-        String numero,
+        String number,
         @NotBlank(message = "CEP não pode ser nulo!")
-        String cep,
+        String zipCode,
         @NotBlank(message = "Nome não pode ser nulo!")
-        String nome,
+        String name,
         @NotBlank(message = "Logradouro não pode ser nulo!")
-        String logradouro,
+        String street,
         @NotBlank(message = "Bairro não pode ser nulo!")
-        String bairro,
+        String neighborhood,
         @NotBlank(message = "Cidade não pode ser nula!")
-        String cidade,
+        String city,
         @NotBlank(message = "Estado não pode ser nulo!")
-        String estado
+        String state
 ) {
 }

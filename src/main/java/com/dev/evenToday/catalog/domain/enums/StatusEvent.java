@@ -1,16 +1,16 @@
 package com.dev.evenToday.catalog.domain.enums;
 
 public enum StatusEvent {
-    DISPONIVEL,
-    CANCELADO,
-    FINALIZADO,
-    RASCUNHO;
+    AVAILABLE,
+    CANCELED,
+    FINISHED,
+    DRAFT;
 
-    public boolean isTransition(StatusEvent evento){
+    public boolean isTransition(StatusEvent event){
         return switch(this){
-            case RASCUNHO -> evento == DISPONIVEL || evento == CANCELADO;
-            case DISPONIVEL -> evento == FINALIZADO;
-            case FINALIZADO, CANCELADO -> false;
+            case DRAFT -> event == AVAILABLE || event == CANCELED;
+            case AVAILABLE -> event == FINISHED;
+            case FINISHED, CANCELED -> false;
         };
     }
 

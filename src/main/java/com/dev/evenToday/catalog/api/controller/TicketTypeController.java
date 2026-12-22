@@ -1,10 +1,10 @@
 package com.dev.evenToday.catalog.api.controller;
 
 
-import com.dev.evenToday.catalog.api.dto.TipoIngressoUpdate;
+import com.dev.evenToday.catalog.api.dto.TicketTypeUpdate;
 import com.dev.evenToday.catalog.application.service.TicketTypeService;
-import com.dev.evenToday.catalog.api.dto.TipoIngressosRequest;
-import com.dev.evenToday.catalog.api.dto.TipoIngressosWithEventoResponse;
+import com.dev.evenToday.catalog.api.dto.TicketTypeRequest;
+import com.dev.evenToday.catalog.api.dto.TicketTypeWithEventResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -15,34 +15,34 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/ingressos")
+@RequestMapping("/ticket-types")
 @RequiredArgsConstructor
 public class TicketTypeController {
 
     private final TicketTypeService service;
 
     @GetMapping
-    public List<TipoIngressosWithEventoResponse> getAllIngressos() {
+    public List<TicketTypeWithEventResponse> getAllTicketTypes() {
         return service.getAlls();
     }
 
     @GetMapping("/{id}")
-    public TipoIngressosWithEventoResponse getIngressoById(@PathVariable UUID id){
+    public TicketTypeWithEventResponse getTicketTypeById(@PathVariable UUID id){
         return service.getById(id);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteIngresso(@PathVariable UUID id){
-        return service.deleteIngressosById(id);
+    public ResponseEntity<String> deleteTicketType(@PathVariable UUID id){
+        return service.deleteTicketTypeById(id);
     }
 
     @PutMapping("/{id}")
-    public TipoIngressosWithEventoResponse updateIngresso(@PathVariable UUID id, @Valid @RequestBody TipoIngressoUpdate req) {
-        return service.updateIngresso(id, req);
+    public TicketTypeWithEventResponse updateTicketType(@PathVariable UUID id, @Valid @RequestBody TicketTypeUpdate req) {
+        return service.updateTicketType(id, req);
     }
 
     @PostMapping
-    public ResponseEntity<TipoIngressosWithEventoResponse> createIngresso(@Valid @RequestBody TipoIngressosRequest req) {
+    public ResponseEntity<TicketTypeWithEventResponse> createTicketType(@Valid @RequestBody TicketTypeRequest req) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.create(req));
     }
 
